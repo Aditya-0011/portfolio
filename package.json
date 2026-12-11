@@ -11,7 +11,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@ai-sdk/react": "^4.0.199",
+    "@ai-sdk/react": "^4.0.200",
     "@formisch/react": "^1.2.0",
     "@marsidev/react-turnstile": "^1.7.0",
     "@next/third-parties": "^16.5.1",
@@ -33,7 +33,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

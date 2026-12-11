@@ -29,7 +29,6 @@ This section explains the technologies and physical layout of the portfolio webs
 - `data/`: Server-side data fetching and integration logic
 - `lib/`: Utility functions and Valibot schemas
 - `public/`: Static assets
-- `tests/`: Unit tests, run with `bun test`
 
 ## Features
 
