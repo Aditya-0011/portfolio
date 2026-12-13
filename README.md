@@ -1,9 +1,9 @@
-# Portfolio Website
+# Portfolio website
 
 The public portfolio frontend for the platform.
 
 [![React Version](https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react)](https://react.dev/)
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4.3-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 
 ## Overview
@@ -29,6 +29,7 @@ This section explains the technologies and physical layout of the portfolio webs
 - `data/`: Server-side data fetching and integration logic
 - `lib/`: Utility functions and Valibot schemas
 - `public/`: Static assets
+- `proxy.ts`: Picks HTML or Markdown for a page from the request's `Accept` header
 
 ## Features
 
@@ -36,8 +37,8 @@ This section outlines the capabilities of the portfolio website.
 
 - **Performance**: Built on Next.js 16 with React Compiler and view transitions enabled.
 - **Design**: Fully responsive, mobile-first design using Tailwind CSS.
-- **Installable app**: Supports Progressive Web App (PWA) standards for native-like installation.
 - **Type-safe validation**: Server API responses and contact forms validate strictly using `valibot`.
+- **Installable app**: Supports Progressive Web App (PWA) standards for native-like installation.
 - **AI chatbot**: Streams answers about Aditya using the AI SDK and Vercel AI Gateway. The model is picked in Manager, questions are rate limited through the gateway, and chats are not saved.
 - **Agent-friendly**: Every page is available as markdown through `Accept: text/markdown`, with `llms.txt` and `llms-full.txt` for AI agents.
 - **Technology section**: Technologies set to **Shown** in Manager are grouped by category in this order: Language, Frontend, Backend, Data & Messaging, APIs & Protocols, Cloud & Hosting, DevOps & Tooling and Other. **Academic** ones appear only in a last Academics card, and **Hidden** ones stay out of the section but still show on project and experience cards. The Markdown version of `/` follows the same rules. An unknown category counts as Other, and a missing visibility is derived from the old categories (Academics becomes Academic, None becomes Hidden). The list is cached with the `default` cache profile (revalidated every 15 minutes, in the background on the next visit), so a change in Manager can take a little longer than that to show, or shows at once after a redeploy. The Markdown responses are also cached by the CDN for up to a day.
@@ -64,7 +65,7 @@ This section explains how to run the portfolio website locally.
 
 ### Configuration
 
-Set these variables in your `.env` file (see `.env.sample`):
+Copy `.env.sample` to `.env` and fill in these variables. The build fails when a required one is missing or invalid.
 
 | Variable                         | Description                                                   | Required |
 | :------------------------------- | :------------------------------------------------------------ | :------: |
@@ -96,7 +97,14 @@ bun run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Build and run the production server
+### Lint and type-check
+
+```bash
+bun run lint
+bunx --bun tsc --noEmit
+```
+
+### Build for production
 
 Build the app and start the Node server. It serves the route handlers (`/api/chat`, `/api/quote`, `/api/markdown`), the contact server action and the proxy, so it is not a static export:
 
