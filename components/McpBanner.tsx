@@ -54,9 +54,11 @@ export default function McpBanner({ url }: { url: string }) {
       className="border-b border-white/10 bg-neutral-950 text-sm text-white/80"
     >
       <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
-        <p className="flex min-w-0 flex-1 items-center gap-2 sm:justify-center">
-          <span className="shrink-0">Too lazy to scroll? Ask your AI.</span>
-          <span className="hidden min-w-0 items-center gap-1 sm:flex">
+        <p className="flex min-w-0 flex-1 items-center gap-2 md:justify-center">
+          <span className="min-w-0 text-xs text-balance sm:text-sm md:shrink-0">
+            Too lazy to scroll? Ask your AI.
+          </span>
+          <span className="hidden min-w-0 items-center gap-1 whitespace-nowrap md:flex">
             <span className="text-white/60">Add</span>
             <code
               translate="no"
@@ -79,7 +81,7 @@ export default function McpBanner({ url }: { url: string }) {
           ) : (
             <Copy className="size-4" aria-hidden="true" />
           )}
-          <span className="text-xs sm:hidden">
+          <span className="text-xs whitespace-nowrap md:hidden">
             {copied ? "Copied" : "Copy MCP URL"}
           </span>
         </button>
