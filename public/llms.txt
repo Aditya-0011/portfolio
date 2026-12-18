@@ -18,6 +18,9 @@
 ## Optional resources
 - [Full Resume](/resume) - PDF version of the resume.
 
+## MCP server
+- `/mcp` on this site is a public, read-only MCP server (Streamable HTTP, no sign-in) with the same content: `get_profile`, `list_experience`, `list_projects`, `list_technologies` and `read_page`. Add the full URL to an AI assistant as an HTTP MCP server.
+
 ## Notes
 - All pages on this site support the `Accept: text/markdown` header, which returns clean markdown instead of HTML. You can also append `.md` to any page path, such as `/chat.md` or `/projects.md`.
 - For full agent instructions and complete context, fetch [/llms-full.txt](/llms-full.txt).

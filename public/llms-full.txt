@@ -18,6 +18,9 @@
 ## API & Markdown Negotiation
 This site fully supports `Accept: text/markdown` content negotiation. AI agents can request any HTML page route with the `Accept: text/markdown` header to receive a clean, token-efficient markdown version of the content, skipping the Next.js app shell and UI components. You can also append `.md` to any page path, such as `/chat.md` or `/projects.md`.
 
+## MCP Server
+`/mcp` on this site is a public, read-only Model Context Protocol server (Streamable HTTP, JSON responses, no sign-in). It serves the same content as the pages: `get_profile`, `list_experience`, `list_projects`, `list_technologies` (only the ones the site shows), and `read_page` for the home, projects, architecture, contact, resume and privacy pages as Markdown. It can't send messages; use the contact page for that.
+
 ## Technical Stack
 This portfolio is built with:
 - Next.js (App Router)

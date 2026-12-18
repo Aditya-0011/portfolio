@@ -26,6 +26,7 @@ This section explains the technologies and physical layout of the portfolio webs
 - `actions/`: Server actions (`message.ts` handles the contact form)
 - `components/`: Reusable React components for UI elements
 - `app/api/chat/`: The streaming chatbot route, with its instructions and limits in `lib/chat.ts`
+- `app/mcp/`: The public MCP server, with its tools in `lib/mcp.ts`
 - `data/`: Server-side data fetching and integration logic
 - `lib/`: Utility functions and Valibot schemas
 - `public/`: Static assets
@@ -41,6 +42,7 @@ This section outlines the capabilities of the portfolio website.
 - **Installable app**: Supports Progressive Web App (PWA) standards for native-like installation.
 - **AI chatbot**: Streams answers about Aditya using the AI SDK and Vercel AI Gateway. The model is picked in Manager, questions are rate limited through the gateway, and chats are not saved.
 - **Agent-friendly**: Every page is available as markdown through `Accept: text/markdown`, with `llms.txt` and `llms-full.txt` for AI agents.
+- **Public MCP server**: `/mcp` is a read-only MCP server that anyone can add to an AI assistant, with no sign-in. It serves what the pages show, from the same cached data and with the site's own API key on the server: `get_profile`, `list_experience`, `list_projects`, `list_technologies` (only the ones the site shows) and `read_page` (the Markdown of the home, projects, architecture, contact, resume and privacy pages). It speaks Streamable HTTP with plain JSON responses, answers `POST` only, allows any origin and keeps no state. It has no tool that sends messages. A dismissible banner above the navigation offers the URL; dismissing it is remembered in the browser.
 - **Technology section**: Technologies set to **Shown** in Manager are grouped by category in this order: Language, Frontend, Backend, Data & Messaging, APIs & Protocols, Cloud & Hosting, DevOps & Tooling and Other. **Academic** ones appear only in a last Academics card, and **Hidden** ones stay out of the section but still show on project and experience cards. The Markdown version of `/` follows the same rules. An unknown category counts as Other, and a missing visibility is derived from the old categories (Academics becomes Academic, None becomes Hidden). The list is cached with the `default` cache profile (revalidated every 15 minutes, in the background on the next visit), so a change in Manager can take a little longer than that to show, or shows at once after a redeploy. The Markdown responses are also cached by the CDN for up to a day.
 - **Search Engine Optimization**: Optimized for search engines with server-side rendering and automatic metadata.
 
@@ -106,7 +108,7 @@ bunx --bun tsc --noEmit
 
 ### Build for production
 
-Build the app and start the Node server. It serves the route handlers (`/api/chat`, `/api/quote`, `/api/markdown`), the contact server action and the proxy, so it is not a static export:
+Build the app and start the Node server. It serves the route handlers (`/api/chat`, `/api/quote`, `/api/markdown`, `/mcp`), the contact server action and the proxy, so it is not a static export:
 
 ```bash
 bun run build
