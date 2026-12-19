@@ -101,16 +101,13 @@ export default function Form() {
           <h1 className="text-3xl font-bold tracking-tight text-white">
             Get in touch
           </h1>
-          <p className="mt-6 text-lg leading-8 text-balance text-white">
+          <p className="mt-6 text-lg/8 text-balance text-white">
             I&apos;d love to hear from you! Whether you have a question,
             feedback, or just want to connect, feel free to reach out. You can
             contact me through the options below or fill out the form to send a
             message directly.
           </p>
-          <ul
-            role="list"
-            className="mt-10 space-y-4 text-base leading-7 text-gray-600"
-          >
+          <ul role="list" className="mt-10 space-y-4 text-base/7 text-gray-600">
             <li className="group/link relative flex items-center rounded-xl border border-white/5 bg-white/5 p-3 transition-[transform,border-color] duration-300 hover:scale-[1.02] hover:border-emerald-500/30">
               <Link
                 href="mailto:adityapunmiya@gmail.com"
@@ -118,10 +115,10 @@ export default function Form() {
               >
                 <span className="sr-only">Email adityapunmiya@gmail.com</span>
               </Link>
-              <div className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-white/5 bg-neutral-900 transition-colors duration-200 group-hover/link:border-emerald-500/50 sm:h-12 sm:w-12">
+              <div className="flex size-10 flex-none items-center justify-center rounded-lg border border-white/5 bg-neutral-900 transition-colors duration-200 group-hover/link:border-emerald-500/50 sm:size-12">
                 <Mail
                   aria-hidden="true"
-                  className="h-5 w-5 text-emerald-400 sm:h-6 sm:w-6"
+                  className="size-5 text-emerald-400 sm:size-6"
                 />
               </div>
               <div className="ml-4 min-w-0">
@@ -140,10 +137,10 @@ export default function Form() {
               >
                 <span className="sr-only">Visit Github profile</span>
               </Link>
-              <div className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-white/5 bg-neutral-900 transition-colors duration-200 group-hover/link:border-blue-500/50 sm:h-12 sm:w-12">
+              <div className="flex size-10 flex-none items-center justify-center rounded-lg border border-white/5 bg-neutral-900 transition-colors duration-200 group-hover/link:border-blue-500/50 sm:size-12">
                 <Github
                   aria-hidden="true"
-                  className="h-5 w-5 text-blue-400 sm:h-6 sm:w-6"
+                  className="size-5 text-blue-400 sm:size-6"
                 />
               </div>
               <div className="ml-4 min-w-0">
@@ -162,10 +159,10 @@ export default function Form() {
               >
                 <span className="sr-only">Visit Linkedin profile</span>
               </Link>
-              <div className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-white/5 bg-neutral-900 transition-colors duration-200 group-hover/link:border-sky-500/50 sm:h-12 sm:w-12">
+              <div className="flex size-10 flex-none items-center justify-center rounded-lg border border-white/5 bg-neutral-900 transition-colors duration-200 group-hover/link:border-sky-500/50 sm:size-12">
                 <Linkedin
                   aria-hidden="true"
-                  className="h-5 w-5 text-sky-400 sm:h-6 sm:w-6"
+                  className="size-5 text-sky-400 sm:size-6"
                 />
               </div>
               <div className="ml-4 min-w-0">
@@ -194,7 +191,7 @@ export default function Form() {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="name"
-                      className="block text-sm leading-6 font-semibold text-white/75"
+                      className="block text-sm/6 font-semibold text-white/75"
                     >
                       Name
                     </label>
@@ -214,7 +211,7 @@ export default function Form() {
                         type="text"
                         autoComplete="name"
                         placeholder="Your name…"
-                        className={`block w-full rounded-xl border-0 bg-neutral-950/50 px-4 py-3 text-white shadow-xs outline-hidden transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-none sm:text-sm sm:leading-6 ${
+                        className={`block w-full rounded-xl border-0 bg-neutral-950/50 px-4 py-3 text-white shadow-xs outline-hidden transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-none sm:text-sm/6 ${
                           hasError
                             ? "bg-red-950/20 ring-2 ring-red-500 focus-visible:ring-2 focus-visible:ring-red-500"
                             : "ring-1 ring-white/10 ring-inset focus:bg-white/5 focus-visible:ring-2 focus-visible:ring-emerald-500/50"
@@ -241,7 +238,7 @@ export default function Form() {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="email"
-                      className="block text-sm leading-6 font-semibold text-white/75"
+                      className="block text-sm/6 font-semibold text-white/75"
                     >
                       Email
                     </label>
@@ -262,7 +259,7 @@ export default function Form() {
                         autoComplete="email"
                         spellCheck={false}
                         placeholder="you@example.com…"
-                        className={`block w-full rounded-xl border-0 bg-neutral-950/50 px-4 py-3 text-white shadow-xs outline-hidden transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-none sm:text-sm sm:leading-6 ${
+                        className={`block w-full rounded-xl border-0 bg-neutral-950/50 px-4 py-3 text-white shadow-xs outline-hidden transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-none sm:text-sm/6 ${
                           hasError
                             ? "bg-red-950/20 ring-2 ring-red-500 focus-visible:ring-2 focus-visible:ring-red-500"
                             : "ring-1 ring-white/10 ring-inset focus:bg-white/5 focus-visible:ring-2 focus-visible:ring-emerald-500/50"
@@ -289,7 +286,7 @@ export default function Form() {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="message"
-                      className="block text-sm leading-6 font-semibold text-white/75"
+                      className="block text-sm/6 font-semibold text-white/75"
                     >
                       Message
                     </label>
@@ -311,7 +308,7 @@ export default function Form() {
                         rows={4}
                         placeholder="Write your message…"
                         autoComplete="off"
-                        className={`block w-full resize-none rounded-xl border-0 bg-neutral-950/50 px-4 py-3 text-white shadow-xs outline-hidden transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-none sm:text-sm sm:leading-6 ${
+                        className={`block w-full resize-none rounded-xl border-0 bg-neutral-950/50 px-4 py-3 text-white shadow-xs outline-hidden transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-none sm:text-sm/6 ${
                           hasError
                             ? "bg-red-950/20 ring-2 ring-red-500 focus-visible:ring-2 focus-visible:ring-red-500"
                             : "ring-1 ring-white/10 ring-inset focus:bg-white/5 focus-visible:ring-2 focus-visible:ring-emerald-500/50"

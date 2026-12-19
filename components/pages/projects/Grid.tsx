@@ -28,7 +28,7 @@ export default function Grid({
             {Heading}
           </HeadingTag>
           {Description ? (
-            <p className="mt-2 text-lg leading-8 text-white">{Description}</p>
+            <p className="mt-2 text-lg/8 text-white">{Description}</p>
           ) : null}
         </div>
         <ul

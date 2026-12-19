@@ -40,7 +40,7 @@ export default async function AboutMe() {
               Aditya Punmiya
             </span>
           </h1>
-          <div className="prose prose-invert max-w-none space-y-4 text-lg leading-relaxed text-white/70 sm:text-xl">
+          <div className="prose prose-invert max-w-none space-y-4 text-lg/relaxed text-white/70 sm:text-xl/relaxed">
             <ReactMarkdown components={aboutMeMarkdownComponents}>
               {details.about}
             </ReactMarkdown>
@@ -48,13 +48,13 @@ export default async function AboutMe() {
         </div>
 
         <div className="relative z-10 hidden h-96 w-[40%] items-center justify-center md:flex lg:h-full">
-          <div className="group perspective-1000 relative h-64 w-64 md:h-80 md:w-80 lg:h-80 lg:w-80 xl:h-96 xl:w-96">
+          <div className="group perspective-1000 relative size-64 md:size-80 lg:size-80 xl:size-96">
             <div className="absolute -inset-4 animate-[spin_10s_linear_infinite] rounded-full bg-linear-to-br from-blue-500/20 via-transparent to-emerald-500/20 opacity-70 blur-xl transition-opacity duration-300 ease-out group-hover:opacity-100" />
             <div className="absolute -inset-1 animate-[pulse_3s_ease-in-out_infinite] rounded-full bg-blue-500/50 blur-lg transition duration-200 ease-out group-hover:bg-emerald-500/50 group-hover:blur-xl" />
 
-            <div className="relative h-full w-full rounded-full bg-linear-to-br from-neutral-800 to-neutral-900 p-1 shadow-2xl transition-transform duration-200 ease-out group-hover:scale-[1.02]">
+            <div className="relative size-full rounded-full bg-linear-to-br from-neutral-800 to-neutral-900 p-1 shadow-2xl transition-transform duration-200 ease-out group-hover:scale-[1.02]">
               <Image
-                className="h-full w-full rounded-full border border-white/10 object-cover ring-4 ring-neutral-900 transition-colors duration-200 ease-out group-hover:border-emerald-500/50"
+                className="size-full rounded-full border border-white/10 object-cover ring-4 ring-neutral-900 transition-colors duration-200 ease-out group-hover:border-emerald-500/50"
                 {...portrait}
                 alt={portrait.alt}
                 fetchPriority="high"

@@ -1,0 +1,97 @@
+[fmt]
+sortTailwindcss = { functions = [] }
+
+[lint]
+maxWarnings = 0
+plugins = [
+  "eslint-plugin-better-tailwindcss",
+  { name = "next-extra", specifier = "@next/eslint-plugin-next" },
+]
+ignorePatterns = ["next-env.d.ts", ".agents/**"]
+
+[lint.settings.better-tailwindcss]
+entryPoint = "app/globals.css"
+
+[lint.rules]
+"better-tailwindcss/enforce-canonical-classes" = "warn"
+"better-tailwindcss/no-conflicting-classes" = "warn"
+"react/display-name" = "error"
+"react/jsx-no-comment-textnodes" = "error"
+"react/jsx-no-duplicate-props" = "error"
+"react/jsx-no-undef" = "error"
+"react/jsx-uses-vars" = "error"
+"react/no-children-prop" = "error"
+"react/no-danger-with-children" = "error"
+"react/no-deprecated" = "error"
+"react/no-direct-mutation-state" = "error"
+"react/no-find-dom-node" = "error"
+"react/no-is-mounted" = "error"
+"react/no-render-return-value" = "error"
+"react/no-string-refs" = "error"
+"react/no-unescaped-entities" = "error"
+"react/require-render-return" = "error"
+"react-hooks/static-components" = "error"
+"react-hooks/use-memo" = "error"
+"react-hooks/preserve-manual-memoization" = "error"
+"react-hooks/incompatible-library" = "warn"
+"react-hooks/immutability" = "error"
+"react-hooks/globals" = "error"
+"react-hooks/refs" = "error"
+"react-hooks/set-state-in-effect" = "error"
+"react-hooks/error-boundaries" = "error"
+"react-hooks/purity" = "error"
+"react-hooks/set-state-in-render" = "error"
+"react-hooks/unsupported-syntax" = "warn"
+"react-hooks/config" = "error"
+"react-hooks/gating" = "error"
+"@next/next/google-font-display" = "warn"
+"@next/next/google-font-preconnect" = "warn"
+"@next/next/next-script-for-ga" = "warn"
+"@next/next/no-async-client-component" = "warn"
+"@next/next/no-before-interactive-script-outside-document" = "warn"
+"@next/next/no-css-tags" = "warn"
+"@next/next/no-head-element" = "warn"
+"@next/next/no-html-link-for-pages" = "error"
+"@next/next/no-img-element" = "warn"
+"next-extra/no-location-assign-relative-destination" = "warn"
+"@next/next/no-page-custom-font" = "warn"
+"@next/next/no-styled-jsx-in-document" = "warn"
+"@next/next/no-sync-scripts" = "error"
+"@next/next/no-title-in-document-head" = "warn"
+"@next/next/no-typos" = "warn"
+"@next/next/no-unwanted-polyfillio" = "warn"
+"@next/next/inline-script-id" = "error"
+"@next/next/no-assign-module-variable" = "error"
+"@next/next/no-document-import-in-page" = "error"
+"@next/next/no-duplicate-head" = "error"
+"@next/next/no-head-import-in-document" = "error"
+"@next/next/no-script-component-in-head" = "error"
+"import/no-anonymous-default-export" = "warn"
+"jsx-a11y/alt-text" = ["warn", { elements = ["img"], img = ["Image"] }]
+"jsx-a11y/aria-props" = "warn"
+"jsx-a11y/aria-proptypes" = "warn"
+"jsx-a11y/aria-unsupported-elements" = "warn"
+"jsx-a11y/role-has-required-aria-props" = "warn"
+"jsx-a11y/role-supports-aria-props" = "warn"
+"@typescript-eslint/no-require-imports" = "error"
+"no-console" = "error"
+"@typescript-eslint/no-unused-expressions" = [
+  "error",
+  { allowShortCircuit = false, allowTernary = false },
+]
+
+[[lint.overrides]]
+files = ["components/TechnologyIcon.tsx"]
+rules = { "@next/next/no-img-element" = "off" }
+
+[[lint.overrides]]
+files = ["lib/env.ts"]
+rules = { "no-console" = "off" }
+
+[[lint.overrides]]
+files = ["lib/mail.ts"]
+rules = { "no-control-regex" = "off" }
+
+[[lint.overrides]]
+files = ["components/ResumeLink.tsx"]
+rules = { "@next/next/no-html-link-for-pages" = "off" }

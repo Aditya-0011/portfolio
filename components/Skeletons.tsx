@@ -17,7 +17,7 @@ export function TechnologyGridSkeleton() {
                 {[1, 2, 3, 4, 5, 6].map((j) => (
                   <div
                     key={j}
-                    className="mx-auto h-10 w-10 rounded-lg bg-white/5"
+                    className="mx-auto size-10 rounded-lg bg-white/5"
                   />
                 ))}
               </div>

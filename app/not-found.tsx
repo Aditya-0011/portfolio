@@ -25,7 +25,7 @@ export default function NotFound() {
               href="/"
               className="inline-flex w-auto items-center justify-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-6 py-3 text-sm font-bold whitespace-nowrap text-emerald-400 shadow-lg transition-[transform,border-color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:shadow-xl hover:shadow-emerald-500/20 active:scale-[0.97]"
             >
-              <Home className="h-5 w-5" />
+              <Home className="size-5" />
               Go Home
             </Link>
 

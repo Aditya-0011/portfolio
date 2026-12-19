@@ -212,7 +212,7 @@ export default function Chat() {
             }}
             placeholder="Ask a question..."
             aria-invalid={isOverLimit || undefined}
-            className="field-sizing-content max-h-40 min-w-0 flex-1 resize-none border-0 bg-transparent px-2.5 py-1.5 text-base leading-6 text-white outline-hidden placeholder:text-white/40 focus:ring-0"
+            className="field-sizing-content max-h-40 min-w-0 flex-1 resize-none border-0 bg-transparent px-2.5 py-1.5 text-base/6 text-white outline-hidden placeholder:text-white/40 focus:ring-0"
           />
           {isBusy ? (
             <button

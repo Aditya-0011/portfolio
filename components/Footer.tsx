@@ -62,7 +62,7 @@ export default function Footer() {
             const content = (
               <>
                 <span className="sr-only">{item.name}</span>
-                <item.icon aria-hidden="true" className="h-6 w-6" />
+                <item.icon aria-hidden="true" className="size-6" />
               </>
             );
             const className =
@@ -95,7 +95,7 @@ export default function Footer() {
           })}
         </div>
         <div className="mt-8 flex flex-col items-center gap-4 md:order-1 md:mt-0 md:flex-row md:gap-4">
-          <p className="text-center text-base leading-5 text-white/50 md:text-left">
+          <p className="text-center text-base/5 text-white/50 md:text-left">
             &copy; <CopyrightYear />{" "}
             <span className="font-medium text-white/80">Aditya Punmiya</span>
           </p>
