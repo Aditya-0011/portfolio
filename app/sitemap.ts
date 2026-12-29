@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 
 import { GetArticles } from "@/data/architecture";
 import { SITE_URL } from "@/lib/metadata";
 import { GIST_SLUG } from "@/lib/objects";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
   const articles = await GetArticles();
 
   return [
