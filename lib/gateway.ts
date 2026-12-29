@@ -14,6 +14,7 @@ export async function gatewayGet<S extends v.GenericSchema>(
 ): Promise<v.InferOutput<S>> {
   const response = await fetch(`${env.MANAGER_BACKEND_URL}${path}`, {
     method: "GET",
+    cache: "no-store",
     headers: { "X-API-KEY": env.API_KEY, Accept: "application/json" },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });

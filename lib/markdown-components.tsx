@@ -172,3 +172,20 @@ export const architectureMarkdownComponents: Components = {
     );
   },
 };
+
+export const articleMarkdownComponents: Components = {
+  ...architectureMarkdownComponents,
+  img: ({ className, alt, src }) => {
+    if (typeof src !== "string" || !src) return null;
+    return (
+      <Image
+        alt={alt ?? ""}
+        src={src}
+        width={1200}
+        height={800}
+        className={`h-auto w-full object-contain ${className ?? ""}`}
+        unoptimized={src.endsWith(".gif") || src.endsWith(".svg")}
+      />
+    );
+  },
+};

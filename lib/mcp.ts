@@ -13,19 +13,14 @@ import { GetExperiences } from "@/data/experiences";
 import { GetProjects } from "@/data/projects";
 import { GetTechnologies } from "@/data/technologies";
 import { GetUserDetails } from "@/data/user-details";
-import { getMarkdownForPath } from "@/lib/markdown-content";
+import {
+  getMarkdownForPath,
+  normalizeMarkdownPath,
+} from "@/lib/markdown-content";
 import { SITE_NAME, SITE_URL } from "@/lib/metadata";
 import { groupTechnologies } from "@/lib/technology";
 
 const MAX_BODY_BYTES = 64 * 1024;
-const PAGES = [
-  "/",
-  "/projects",
-  "/architecture",
-  "/contact",
-  "/resume",
-  "/privacy",
-];
 
 const INSTRUCTIONS =
   `A public, read-only view of ${SITE_NAME}'s portfolio: the same content as ${SITE_URL}. ` +
@@ -40,8 +35,9 @@ const pageInput = fromJsonSchema<{ path: string }>({
   properties: {
     path: {
       type: "string",
-      enum: PAGES,
-      description: "The page, for example /architecture",
+      maxLength: 200,
+      description:
+        "The page: /, /projects, /blog, /blog/architecture, /contact, /resume, /privacy, or an article listed on /blog",
     },
   },
   required: ["path"],
@@ -178,16 +174,22 @@ function createServer(): McpServer {
     {
       title: "Read Page",
       description:
-        "Read a page of the site as Markdown: the home page, projects, the architecture write-up, contact details, the resume link or the privacy policy.",
+        "Read a page of the site as Markdown: the home page, projects, the blog and its articles (/blog lists them, /blog/architecture is the platform write-up), contact details, the resume link or the privacy policy.",
       inputSchema: pageInput,
       annotations: readOnly,
     },
-    ({ path }) =>
-      answer("read_page", async () => {
-        const { content, status } = await getMarkdownForPath(path);
+    async ({ path }) => {
+      const { content, status } = await getMarkdownForPath(
+        normalizeMarkdownPath(path),
+      );
+      if (status === 404) {
+        return { content: [{ type: "text", text: content }], isError: true };
+      }
+      return answer("read_page", async () => {
         if (status !== 200) throw new Error(`page answered ${status}`);
         return content;
-      }),
+      });
+    },
   );
 
   return server;

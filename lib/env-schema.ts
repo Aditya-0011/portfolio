@@ -27,7 +27,7 @@ export const envSchema = v.object({
   MAIL_TO: required("MAIL_TO"),
   SITE_URL: siteUrl,
   MANAGER_BACKEND_URL: httpUrl,
-  ARCHITECTURE_URL: httpUrl,
+  ARTICLES_URL: v.pipe(httpUrl, v.regex(/[^/]$/)),
   API_KEY: required("API_KEY"),
   TURNSTILE_SECRET_KEY: required("TURNSTILE_SECRET_KEY"),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: required("NEXT_PUBLIC_TURNSTILE_SITE_KEY"),

@@ -11,14 +11,14 @@
     "format": "bun fmt"
   },
   "dependencies": {
-    "@ai-sdk/react": "^4.0.217",
+    "@ai-sdk/react": "^4.0.218",
     "@formisch/react": "^1.2.0",
-    "@marsidev/react-turnstile": "^1.7.0",
+    "@marsidev/react-turnstile": "^1.8.0",
     "@modelcontextprotocol/server": "^2.6.0",
     "@next/third-parties": "^16.5.3",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "ai": "^7.1.21",
+    "ai": "^7.1.22",
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",
     "nodemailer": "^11.4.1",

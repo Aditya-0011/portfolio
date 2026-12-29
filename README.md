@@ -42,7 +42,7 @@ This section outlines the capabilities of the portfolio website.
 - **Installable app**: Supports Progressive Web App (PWA) standards for native-like installation.
 - **AI chatbot**: Streams answers about Aditya using the AI SDK and Vercel AI Gateway. The model is picked in Manager, questions are rate limited through the gateway, and chats are not saved.
 - **Agent-friendly**: Every page is available as markdown through `Accept: text/markdown`, with `llms.txt` and `llms-full.txt` for AI agents.
-- **Public MCP server**: `/mcp` is a read-only MCP server that anyone can add to an AI assistant, with no sign-in. It serves what the pages show, from the same cached data and with the site's own API key on the server: `get_profile`, `list_experience`, `list_projects`, `list_technologies` (only the ones the site shows) and `read_page` (the Markdown of the home, projects, architecture, contact, resume and privacy pages). It is built on the official `@modelcontextprotocol/server` library, speaks Streamable HTTP with plain JSON responses, answers `POST` only, allows any origin and keeps no state. It has no tool that sends messages. A dismissible banner above the navigation offers the URL; dismissing it is remembered in the browser.
+- **Public MCP server**: `/mcp` is a read-only MCP server that anyone can add to an AI assistant, with no sign-in. It serves what the pages show, from the same cached data and with the site's own API key on the server: `get_profile`, `list_experience`, `list_projects`, `list_technologies` (only the ones the site shows) and `read_page` (the Markdown of the home, projects, blog, contact, resume and privacy pages, and of every blog article). It is built on the official `@modelcontextprotocol/server` library, speaks Streamable HTTP with plain JSON responses, answers `POST` only, allows any origin and keeps no state. It has no tool that sends messages. A dismissible banner above the navigation offers the URL; dismissing it is remembered in the browser.
 - **Technology section**: Technologies set to **Shown** in Manager are grouped by category in this order: Language, Frontend, Backend, Data & Messaging, APIs & Protocols, Cloud & Hosting, DevOps & Tooling and Other. **Academic** ones appear only in a last Academics card, and **Hidden** ones stay out of the section but still show on project and experience cards. The Markdown version of `/` follows the same rules. An unknown category counts as Other, and a missing visibility is derived from the old categories (Academics becomes Academic, None becomes Hidden). The list is cached with the `default` cache profile (revalidated every 15 minutes, in the background on the next visit), so a change in Manager can take a little longer than that to show, or shows at once after a redeploy. The Markdown responses are also cached by the CDN for up to a day.
 - **Search Engine Optimization**: Optimized for search engines with server-side rendering and automatic metadata.
 
@@ -54,8 +54,22 @@ The portfolio maps to the public-facing routes:
 - `/projects`: The full list of applications and services
 - `/contact`: A secure contact form protected by Cloudflare Turnstile
 - `/chat`: An AI chatbot that answers questions about Aditya. It uses the AI SDK and Vercel AI Gateway, the model is chosen in Manager, and chats are not saved
-- `/architecture`: The platform architecture write-up, fetched from `ARCHITECTURE_URL`
+- `/blog`: The platform architecture article first, then the deeper articles
+- `/blog/architecture`: The platform architecture article. `/architecture` redirects here permanently
+- `/blog/<slug>`: A deeper article. An unknown slug is a 404
 - `/privacy`: The privacy policy
+
+## Blog articles
+
+Articles live in the Architecture repository, so publishing one needs no change here. `ARTICLES_URL` points to its `articles` folder:
+
+- `index.json`: The list of articles, in order. The format is in that repository's README
+- `<slug>/page.md`: The text. Relative image paths are resolved against its folder
+- `<slug>/diagram.svg`: The picture on its card
+
+The `architecture` article must always be in the list. An article whose `section` matches one of its headings is linked at the end of that section and in the table of contents. If no heading matches, the article is only listed on `/blog`.
+
+A missing or invalid list fails the build, and on a live site the pages already served stay as they are. The sitemap, `llms.txt`, `llms-full.txt`, the MCP server and the chatbot all read the same list, so a new article reaches them without a code change. The list is refreshed hourly and article text daily, in the background on the next visit. A redeploy shows changes at once, though GitHub itself can serve the old file for about five minutes.
 
 ## Getting started
 
@@ -81,7 +95,7 @@ Copy `.env.sample` to `.env` and fill in these variables. The build fails when a
 | `MAIL_PASS`                      | SMTP server password                                          | **Yes**  |
 | `MAIL_FROM`                      | Email address to send contact form submissions from           | **Yes**  |
 | `MAIL_TO`                        | Email address to receive contact form submissions             | **Yes**  |
-| `ARCHITECTURE_URL`               | URL to fetch the dynamic architecture README                  | **Yes**  |
+| `ARTICLES_URL`                   | Raw URL of the `articles` folder, with no trailing slash      | **Yes**  |
 | `AI_GATEWAY_API_KEY`             | Only for local chat development; Vercel authenticates itself  |    No    |
 | `NEXT_PUBLIC_CLARITY_KEY`        | Microsoft Clarity analytics ID                                | **Yes**  |
 | `G_TAG`                          | Google Analytics tag ID                                       |    No    |

@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const navItems = [
   { href: "/", label: "Home", activeColor: "blue" },
-  { href: "/architecture", label: "Architecture", activeColor: "rose" },
+  { href: "/blog", label: "Blog", activeColor: "rose" },
   { href: "/projects", label: "Projects", activeColor: "emerald" },
   { href: "/chat", label: "Chat", activeColor: "amber" },
   { href: "/contact", label: "Contact", activeColor: "sky" },
@@ -37,11 +37,11 @@ const colorMap = {
 export default function Navbar() {
   const currentPath = usePathname();
   const pathname = currentPath === "/index" ? "/" : currentPath;
-  const page = pathname.slice(1);
+  const page = pathname.split("/")[1] ?? "";
   const name =
     page === "" ? "Home" : page.charAt(0).toUpperCase() + page.slice(1);
 
-  const activeItem = navItems.find((item) => item.href === pathname);
+  const activeItem = navItems.find((item) => item.href === `/${page}`);
   const activeStyle = activeItem
     ? colorMap[activeItem.activeColor].active
     : "bg-neutral-900/80 text-blue-100";
@@ -54,12 +54,21 @@ export default function Navbar() {
             <div
               className={`relative flex max-w-64 items-center truncate rounded-lg px-4 py-2 text-xl font-medium backdrop-blur-sm ${activeStyle}`}
             >
-              <span>{name}</span>
+              {activeItem && activeItem.href !== pathname ? (
+                <Link
+                  href={activeItem.href}
+                  className="rounded-sm transition-colors duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none"
+                >
+                  {name}
+                </Link>
+              ) : (
+                <span>{name}</span>
+              )}
             </div>
           </div>
           <div className="flex w-full flex-1 items-center justify-between overflow-x-auto sm:w-auto sm:justify-end sm:gap-8 sm:overflow-visible">
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive = item === activeItem;
               const colors = colorMap[item.activeColor];
               return (
                 <div
@@ -73,7 +82,13 @@ export default function Navbar() {
                         ? false
                         : undefined
                     }
-                    aria-current={isActive ? "page" : undefined}
+                    aria-current={
+                      isActive
+                        ? pathname === item.href
+                          ? "page"
+                          : "true"
+                        : undefined
+                    }
                     className={`relative flex items-center justify-center rounded-lg px-1 py-1.5 text-xs font-medium transition-[color,background-color,transform] duration-200 active:scale-[0.97] min-[360px]:px-1.5 min-[400px]:px-2 min-[400px]:text-sm sm:px-4 sm:py-2 sm:text-lg ${
                       isActive
                         ? colors.active

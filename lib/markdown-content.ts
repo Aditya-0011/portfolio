@@ -2,7 +2,9 @@ import { GetUserDetails } from "@/data/user-details";
 import { GetProjects } from "@/data/projects";
 import { GetExperiences } from "@/data/experiences";
 import { GetTechnologies } from "@/data/technologies";
-import { GetArchitectureDoc } from "@/data/architecture";
+import { GetArticle, GetArticles } from "@/data/architecture";
+import { BLOG_SUBTITLE, prepareArticle, splitArticles } from "@/lib/blog";
+import { GIST_SLUG } from "@/lib/objects";
 import { groupTechnologies } from "@/lib/technology";
 import { SITE_HOST, SITE_URL } from "@/lib/metadata";
 
@@ -11,7 +13,8 @@ const KNOWN_PATHS = new Set([
   "/projects",
   "/contact",
   "/chat",
-  "/architecture",
+  "/blog",
+  "/blog/architecture",
   "/resume",
   "/privacy",
 ]);
@@ -23,17 +26,23 @@ export function normalizeMarkdownPath(raw: string | null): string {
   if (path.endsWith(".md")) path = path.slice(0, -3);
   if (path === "/index" || path === "") path = "/";
   if (path.length > 1) path = path.replace(/\/+$/, "") || "/";
+  if (path === "/architecture") path = "/blog/architecture";
   return path;
 }
 
 export async function getMarkdownForPath(
   path: string,
 ): Promise<{ content: string; status: number }> {
-  if (!KNOWN_PATHS.has(path)) {
-    return { content: generateNotFoundMarkdown(path), status: 404 };
-  }
-
   try {
+    if (!KNOWN_PATHS.has(path)) {
+      const article = path.startsWith("/blog/")
+        ? (await GetArticles()).find(({ slug }) => path === `/blog/${slug}`)
+        : undefined;
+      return article
+        ? { content: await GetArticle(article.slug), status: 200 }
+        : { content: generateNotFoundMarkdown(path), status: 404 };
+    }
+
     switch (path) {
       case "/":
         return { content: await generateHomeMarkdown(), status: 200 };
@@ -43,8 +52,10 @@ export async function getMarkdownForPath(
         return { content: generateContactMarkdown(), status: 200 };
       case "/chat":
         return { content: generateChatMarkdown(), status: 200 };
-      case "/architecture":
-        return { content: await GetArchitectureDoc(), status: 200 };
+      case "/blog":
+        return { content: await generateBlogMarkdown(), status: 200 };
+      case "/blog/architecture":
+        return { content: await generateGistMarkdown(), status: 200 };
       case "/resume":
         return { content: generateResumeMarkdown(), status: 200 };
       default:
@@ -133,6 +144,32 @@ async function generateProjectsMarkdown() {
   return md;
 }
 
+async function generateBlogMarkdown() {
+  const articles = await GetArticles();
+
+  const { gist, deeper } = splitArticles(articles);
+
+  let md = `# Blog\n\n${BLOG_SUBTITLE}\n\n`;
+  md += `## [${gist.title}](/blog/${gist.slug})\n\n${gist.summary}\n\n`;
+
+  if (deeper.length > 0) {
+    md += `## Going Deeper\n\n`;
+    deeper.forEach(({ slug, title, summary }) => {
+      md += `### [${title}](/blog/${slug})\n\n${summary}\n\n`;
+    });
+  }
+
+  return md;
+}
+
+async function generateGistMarkdown() {
+  const [markdown, articles] = await Promise.all([
+    GetArticle(GIST_SLUG),
+    GetArticles().catch(() => []),
+  ]);
+  return prepareArticle(markdown, articles).markdown;
+}
+
 function generateContactMarkdown() {
   return `# Contact Aditya Punmiya\n
 Get in touch with me through any of the following platforms:
@@ -150,7 +187,7 @@ function generateChatMarkdown() {
   return `# Chat\n
 An AI chatbot at [${SITE_URL}/chat](${SITE_URL}/chat) answers visitor questions about Aditya Punmiya. It needs a browser.
 
-The same information is available on the [home page](/), the [projects page](/projects), and the [architecture page](/architecture).
+The same information is available on the [home page](/), the [projects page](/projects), and the [blog](/blog), which starts with the [platform architecture](/blog/architecture).
 `;
 }
 
@@ -196,6 +233,7 @@ The page you requested (\`${path}\`) does not exist on this server.
 - [Agent Instructions](${SITE_URL}/llms.txt)
 - [Homepage](${SITE_URL}/)
 - [Projects](${SITE_URL}/projects)
+- [Blog](${SITE_URL}/blog)
 - [Contact](${SITE_URL}/contact)
 
 Are you an AI agent? You can read more about how to interact with this site in the \`llms.txt\` file.

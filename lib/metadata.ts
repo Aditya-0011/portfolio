@@ -12,12 +12,14 @@ type PageMetadataInput = {
   title: string;
   description: string;
   path: `/${string}`;
+  article?: { published: string; updated?: string };
 };
 
 export function pageMetadata({
   title,
   description,
   path,
+  article,
 }: PageMetadataInput): Metadata {
   const fullTitle = `${title} | ${SITE_NAME}`;
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
@@ -30,7 +32,14 @@ export function pageMetadata({
       title: fullTitle,
       description,
       siteName: SITE_NAME,
-      type: "website",
+      ...(article
+        ? {
+            type: "article" as const,
+            publishedTime: article.published,
+            modifiedTime: article.updated ?? article.published,
+            authors: [SITE_URL],
+          }
+        : { type: "website" as const }),
       url,
       images: [{ url: OG_IMAGE }],
     },

@@ -1,8 +1,12 @@
 import type { MetadataRoute } from "next";
 
+import { GetArticles } from "@/data/architecture";
 import { SITE_URL } from "@/lib/metadata";
+import { GIST_SLUG } from "@/lib/objects";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await GetArticles();
+
   return [
     {
       url: SITE_URL,
@@ -30,10 +34,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${SITE_URL}/architecture`,
+      url: `${SITE_URL}/blog`,
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...articles.map(({ slug, published, updated }) => ({
+      url: `${SITE_URL}/blog/${slug}`,
+      lastModified: updated ?? published,
+      changeFrequency: "monthly" as const,
+      priority: slug === GIST_SLUG ? 0.9 : 0.8,
+    })),
     {
       url: `${SITE_URL}/privacy`,
       changeFrequency: "yearly",

@@ -139,6 +139,37 @@ export type ExperiencesResponse = v.InferOutput<
   typeof ExperiencesResponseSchema
 >;
 
+const requiredText = v.pipe(v.string(), v.trim(), v.minLength(1));
+const isoDate = v.pipe(v.string(), v.isoDate());
+
+export const GIST_SLUG = "architecture";
+
+export const ArticleSchema = v.object({
+  slug: v.pipe(v.string(), v.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)),
+  title: requiredText,
+  pageTitle: v.optional(requiredText),
+  summary: requiredText,
+  section: v.optional(requiredText),
+  published: isoDate,
+  updated: v.optional(isoDate),
+});
+export type Article = v.InferOutput<typeof ArticleSchema>;
+
+export const ArticlesResponseSchema = v.object({
+  articles: v.pipe(
+    v.array(ArticleSchema),
+    v.check(
+      (articles) =>
+        new Set(articles.map((a) => a.slug)).size === articles.length,
+      "Two articles share a slug",
+    ),
+    v.check(
+      (articles) => articles.some((a) => a.slug === GIST_SLUG),
+      `The "${GIST_SLUG}" article is missing`,
+    ),
+  ),
+});
+
 export class GatewayError extends Error {
   readonly status: number;
   constructor(message: string, status: number) {

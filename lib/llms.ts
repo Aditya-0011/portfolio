@@ -1,0 +1,18 @@
+import "server-only";
+
+import { GetArticles } from "@/data/architecture";
+
+export async function articleLinks(): Promise<string> {
+  const articles = await GetArticles();
+  return articles
+    .map(
+      ({ slug, title, summary }) => `- [${title}](/blog/${slug}) - ${summary}`,
+    )
+    .join("\n");
+}
+
+export function llmsResponse(content: string): Response {
+  return new Response(content, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

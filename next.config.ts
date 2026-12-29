@@ -102,7 +102,19 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 2678400,
   },
   async redirects() {
-    return [{ source: "/resume", destination: "/resume.pdf", permanent: true }];
+    return [
+      { source: "/resume", destination: "/resume.pdf", permanent: true },
+      {
+        source: "/architecture",
+        destination: "/blog/architecture",
+        permanent: true,
+      },
+      {
+        source: "/architecture.md",
+        destination: "/blog/architecture.md",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
