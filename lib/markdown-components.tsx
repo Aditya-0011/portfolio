@@ -178,14 +178,16 @@ export const articleMarkdownComponents: Components = {
   img: ({ className, alt, src }) => {
     if (typeof src !== "string" || !src) return null;
     return (
-      <Image
-        alt={alt ?? ""}
-        src={src}
-        width={1200}
-        height={800}
-        className={`h-auto w-full object-contain ${className ?? ""}`}
-        unoptimized={src.endsWith(".gif") || src.endsWith(".svg")}
-      />
+      <span className="block overflow-x-auto">
+        <Image
+          alt={alt ?? ""}
+          src={src}
+          width={900}
+          height={450}
+          className={`h-auto w-full min-w-150 object-contain ${className ?? ""}`}
+          unoptimized={src.endsWith(".gif") || src.endsWith(".svg")}
+        />
+      </span>
     );
   },
 };

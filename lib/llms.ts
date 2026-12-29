@@ -6,7 +6,7 @@ export async function articleLinks(): Promise<string> {
   const articles = await GetArticles();
   return articles
     .map(
-      ({ slug, title, summary }) => `- [${title}](/blog/${slug}) - ${summary}`,
+      ({ slug, title, summary }) => `- [${title}](/blogs/${slug}) - ${summary}`,
     )
     .join("\n");
 }

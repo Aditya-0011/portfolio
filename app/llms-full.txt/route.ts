@@ -15,7 +15,7 @@ export async function GET() {
 ## Core Pages
 - [Homepage](/) - The main entry point. Provides a high-level overview.
 - [Projects](/projects) - Complete portfolio of personal and professional projects.
-- [Blog](/blog) - Articles about how this platform was built, with summaries.
+- [Crimes Against Simplicity](/blogs) - The blog: articles about how this platform was built, with summaries.
 ${articles}
 - [Chat](/chat) - An AI chatbot for visitors that answers questions about Aditya. It needs a browser, so use the other pages for the same information.
 - [Contact](/contact) - Ways to get in touch, including social links and an email form.

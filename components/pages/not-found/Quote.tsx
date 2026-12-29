@@ -43,7 +43,7 @@ export default function Quote() {
       <>
         <div className="pointer-events-none absolute top-1/2 left-1/2 h-150 w-full max-w-200 -translate-1/2 rounded-full bg-red-500/10 blur-[120px]" />
         <div className="relative z-10 w-full">
-          <ErrorState content="custom slur" />
+          <ErrorState content="custom quote" />
         </div>
       </>
     );

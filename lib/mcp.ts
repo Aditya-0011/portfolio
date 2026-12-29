@@ -37,7 +37,7 @@ const pageInput = fromJsonSchema<{ path: string }>({
       type: "string",
       maxLength: 200,
       description:
-        "The page: /, /projects, /blog, /blog/architecture, /contact, /resume, /privacy, or an article listed on /blog",
+        "The page: /, /projects, /blogs, /blogs/architecture, /contact, /resume, /privacy, or an article listed on /blogs",
     },
   },
   required: ["path"],
@@ -174,7 +174,7 @@ function createServer(): McpServer {
     {
       title: "Read Page",
       description:
-        "Read a page of the site as Markdown: the home page, projects, the blog and its articles (/blog lists them, /blog/architecture is the platform write-up), contact details, the resume link or the privacy policy.",
+        "Read a page of the site as Markdown: the home page, projects, the blog and its articles (/blogs lists them, /blogs/architecture is the platform write-up), contact details, the resume link or the privacy policy.",
       inputSchema: pageInput,
       annotations: readOnly,
     },

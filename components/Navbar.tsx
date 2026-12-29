@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const navItems = [
   { href: "/", label: "Home", activeColor: "blue" },
-  { href: "/blog", label: "Blog", activeColor: "rose" },
+  { href: "/blogs", label: "Crimes", activeColor: "rose" },
   { href: "/projects", label: "Projects", activeColor: "emerald" },
   { href: "/chat", label: "Chat", activeColor: "amber" },
   { href: "/contact", label: "Contact", activeColor: "sky" },
@@ -38,10 +38,9 @@ export default function Navbar() {
   const currentPath = usePathname();
   const pathname = currentPath === "/index" ? "/" : currentPath;
   const page = pathname.split("/")[1] ?? "";
-  const name =
-    page === "" ? "Home" : page.charAt(0).toUpperCase() + page.slice(1);
-
   const activeItem = navItems.find((item) => item.href === `/${page}`);
+  const name =
+    activeItem?.label ?? page.charAt(0).toUpperCase() + page.slice(1);
   const activeStyle = activeItem
     ? colorMap[activeItem.activeColor].active
     : "bg-neutral-900/80 text-blue-100";

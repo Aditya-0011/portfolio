@@ -104,14 +104,28 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/resume", destination: "/resume.pdf", permanent: true },
+      { source: "/crimes", destination: "/blogs", permanent: false },
+      { source: "/crimes.md", destination: "/blogs.md", permanent: false },
+      {
+        source: "/crimes/:path*",
+        destination: "/blogs/:path*",
+        permanent: false,
+      },
+      { source: "/blog", destination: "/blogs", permanent: true },
+      { source: "/blog.md", destination: "/blogs.md", permanent: true },
+      {
+        source: "/blog/:path*",
+        destination: "/blogs/:path*",
+        permanent: true,
+      },
       {
         source: "/architecture",
-        destination: "/blog/architecture",
+        destination: "/blogs/architecture",
         permanent: true,
       },
       {
         source: "/architecture.md",
-        destination: "/blog/architecture.md",
+        destination: "/blogs/architecture.md",
         permanent: true,
       },
     ];

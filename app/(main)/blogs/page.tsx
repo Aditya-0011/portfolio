@@ -1,12 +1,12 @@
 import { diagramUrl, GetArticles } from "@/data/architecture";
-import { BLOG_SUBTITLE, splitArticles } from "@/lib/blog";
+import { BLOG_HEADING, BLOG_SUBTITLE, splitArticles } from "@/lib/blog";
 import { pageMetadata } from "@/lib/metadata";
 import Card from "@/components/pages/blog/Card";
 
 export const metadata = pageMetadata({
-  title: "Blog",
+  title: BLOG_HEADING,
   description: BLOG_SUBTITLE,
-  path: "/blog",
+  path: "/blogs",
 });
 
 const GRID_COLUMNS: Record<number, string> = {
@@ -21,12 +21,12 @@ export default async function Blog() {
     <div className="relative min-h-screen bg-neutral-950 py-8 sm:py-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Blog
+          {BLOG_HEADING}
         </h1>
         <p className="mt-2 text-lg/8 text-white">{BLOG_SUBTITLE}</p>
         <div className="mt-6">
           <Card
-            href={`/blog/${gist.slug}`}
+            href={`/blogs/${gist.slug}`}
             title={gist.title}
             summary={gist.summary}
             image={diagramUrl(gist.slug)}
@@ -50,7 +50,7 @@ export default async function Blog() {
               {deeper.map((article) => (
                 <li key={article.slug}>
                   <Card
-                    href={`/blog/${article.slug}`}
+                    href={`/blogs/${article.slug}`}
                     title={article.title}
                     summary={article.summary}
                     image={diagramUrl(article.slug)}

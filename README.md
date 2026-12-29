@@ -54,9 +54,10 @@ The portfolio maps to the public-facing routes:
 - `/projects`: The full list of applications and services
 - `/contact`: A secure contact form protected by Cloudflare Turnstile
 - `/chat`: An AI chatbot that answers questions about Aditya. It uses the AI SDK and Vercel AI Gateway, the model is chosen in Manager, and chats are not saved
-- `/blog`: The platform architecture article first, then the deeper articles
-- `/blog/architecture`: The platform architecture article. `/architecture` redirects here permanently
-- `/blog/<slug>`: A deeper article. An unknown slug is a 404
+- `/blogs`: "Crimes" in the menu. The platform architecture article first, then the deeper articles
+- `/crimes`: A shortcut that redirects to `/blogs`, and `/crimes/<slug>` to `/blogs/<slug>`
+- `/blogs/architecture`: The platform architecture article. `/architecture` redirects here permanently
+- `/blogs/<slug>`: A deeper article. An unknown slug gets its own 404 page, which can also show one of the gateway's 404 messages
 - `/privacy`: The privacy policy
 
 ## Blog articles
@@ -67,7 +68,7 @@ Articles live in the Architecture repository, so publishing one needs no change 
 - `<slug>/page.md`: The text. Relative image paths are resolved against its folder
 - `<slug>/diagram.svg`: The picture on its card
 
-The `architecture` article must always be in the list. An article whose `section` matches one of its headings is linked at the end of that section and in the table of contents. If no heading matches, the article is only listed on `/blog`.
+The `architecture` article must always be in the list. An article whose `section` matches one of its headings is linked at the end of that section and in the table of contents. If no heading matches, the article is only listed on `/blogs`.
 
 A missing or invalid list fails the build, and on a live site the pages already served stay as they are. The sitemap, `llms.txt`, `llms-full.txt`, the MCP server and the chatbot all read the same list, so a new article reaches them without a code change. The list is refreshed hourly and article text daily, in the background on the next visit. A redeploy shows changes at once, though GitHub itself can serve the old file for about five minutes.
 

@@ -1,5 +1,7 @@
 import { GIST_SLUG, type Article } from "@/lib/objects";
 
+export const BLOG_HEADING = "Crimes Against Simplicity";
+
 export const BLOG_SUBTITLE =
   "What I built, why I built it that way, and what it cost me.";
 export function splitArticles(articles: Article[]) {
@@ -64,7 +66,9 @@ export function prepareArticle(source: string, articles: Article[] = []) {
     if (deeper.length === 0) return;
     let end = lines.length;
     while (end > 0 && BLANK_OR_RULE.test(lines[end - 1])) end -= 1;
-    const links = deeper.map((a) => `[${a.title}](/blog/${a.slug})`).join(", ");
+    const links = deeper
+      .map((a) => `[${a.title}](/blogs/${a.slug})`)
+      .join(", ");
     lines.splice(end, 0, "", `Go deeper: ${links}`, "");
     deeper = [];
   };

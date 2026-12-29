@@ -38,7 +38,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return pageMetadata({
     title: article.pageTitle ?? article.title,
     description: article.summary,
-    path: `/blog/${article.slug}`,
+    path: `/blogs/${article.slug}`,
     article,
   });
 }
@@ -71,7 +71,7 @@ export default async function BlogArticle(props: Props) {
 
   return (
     <ArticlePage
-      path={`/blog/${article.slug}`}
+      path={`/blogs/${article.slug}`}
       title={article.title}
       description={article.summary}
       published={article.published}
@@ -83,11 +83,11 @@ export default async function BlogArticle(props: Props) {
     >
       {gist ? (
         <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-red-500/30 pt-8">
-          <FooterLink label="Back to:" href={`/blog/${gist.slug}`}>
+          <FooterLink label="Back to:" href={`/blogs/${gist.slug}`}>
             The Whole Platform
           </FooterLink>
           {next ? (
-            <FooterLink label="Next:" href={`/blog/${next.slug}`}>
+            <FooterLink label="Next:" href={`/blogs/${next.slug}`}>
               {next.title}
             </FooterLink>
           ) : null}

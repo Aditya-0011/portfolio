@@ -7,8 +7,8 @@ import { getMarkdownForPath } from "@/lib/markdown-content";
 import { CHAT_LIMITS } from "@/lib/chat-limits";
 
 const FALLBACK_COUNT = 2;
-const CONTEXT_PATHS = ["/", "/projects", "/blog/architecture", "/contact"];
-const OPTIONAL_CONTEXT_PATH = "/blog";
+const CONTEXT_PATHS = ["/", "/projects", "/blogs/architecture", "/contact"];
+const OPTIONAL_CONTEXT_PATH = "/blogs";
 
 const ChatRequestSchema = v.object({
   messages: v.pipe(

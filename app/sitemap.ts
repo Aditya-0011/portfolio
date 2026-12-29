@@ -34,12 +34,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
-      url: `${SITE_URL}/blog`,
+      url: `${SITE_URL}/blogs`,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     ...articles.map(({ slug, published, updated }) => ({
-      url: `${SITE_URL}/blog/${slug}`,
+      url: `${SITE_URL}/blogs/${slug}`,
       lastModified: updated ?? published,
       changeFrequency: "monthly" as const,
       priority: slug === GIST_SLUG ? 0.9 : 0.8,

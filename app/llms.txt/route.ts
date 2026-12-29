@@ -15,7 +15,7 @@ export async function GET() {
 ## What is here
 - [Homepage](/) - Overview of background, technologies, and recent experience.
 - [Projects](/projects) - Complete portfolio of personal and professional projects.
-- [Blog](/blog) - Articles about how this platform was built, with summaries.
+- [Crimes Against Simplicity](/blogs) - The blog: articles about how this platform was built, with summaries.
 ${articles}
 - [Chat](/chat) - An AI chatbot for visitors that answers questions about Aditya. It needs a browser, so use the pages above for the same information.
 - [Contact](/contact) - Ways to get in touch.

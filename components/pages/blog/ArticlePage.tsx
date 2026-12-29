@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/metadata";
 import JsonLd from "@/components/JsonLd";
 
 type Props = {
-  path: `/blog/${string}`;
+  path: `/blogs/${string}`;
   title: string;
   description: string;
   published: string;
@@ -79,7 +79,7 @@ export default function ArticlePage({
                   {section.articles.map((article) => (
                     <Link
                       key={article.slug}
-                      href={`/blog/${article.slug}`}
+                      href={`/blogs/${article.slug}`}
                       className="mt-1 block rounded-sm pl-3 text-blue-400 transition-colors duration-200 hover:text-rose-400 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none"
                     >
                       <span aria-hidden="true">↳ </span>
