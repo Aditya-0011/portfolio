@@ -10,7 +10,7 @@ const FALLBACK_QUOTE = [
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
-const QUOTE_PATH = "/random";
+const QUOTE_PATH = "/quote";
 
 function fallback() {
   return NextResponse.json({ quote: FALLBACK_QUOTE }, { headers: NO_STORE });
@@ -22,7 +22,10 @@ export async function GET(request: NextRequest) {
   try {
     const res = await fetch(`${env.MANAGER_BACKEND_URL}${QUOTE_PATH}`, {
       cache: "no-store",
-      headers: ip ? { "X-Forwarded-For": ip } : {},
+      headers: {
+        "X-API-KEY": env.API_KEY,
+        ...(ip ? { "X-Visitor-IP": ip } : {}),
+      },
       signal: AbortSignal.timeout(5_000),
     });
 

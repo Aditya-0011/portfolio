@@ -57,7 +57,7 @@ The portfolio maps to the public-facing routes:
 - `/blogs`: "Crimes" in the menu. The platform architecture article first, then the deeper articles
 - `/crimes`: A shortcut that redirects to `/blogs`, and `/crimes/<slug>` to `/blogs/<slug>`
 - `/blogs/architecture`: The platform architecture article. `/architecture` redirects here permanently
-- `/blogs/<slug>`: A deeper article. An unknown slug gets its own 404 page, which can also show one of the gateway's 404 messages
+- `/blogs/<slug>`: A deeper article. An unknown slug gets its own 404 page, where a fake terminal offers to print one of the gateway's 404 messages
 - `/privacy`: The privacy policy
 
 ## Blog articles
