@@ -14,7 +14,10 @@ const RELATIVE_IMAGE = /(!\[[^\]]*\]\()(?![a-z]+:|\/|#)([^)\s]+)/gi;
 
 const articleFile = (path: string) => `${env.ARTICLES_URL}/${path}`;
 
-export const diagramUrl = (slug: string) => articleFile(`${slug}/diagram.svg`);
+export const diagramUrl = (slug: string) => `/articles/${slug}/diagram.svg`;
+
+export const withLocalPictures = (markdown: string) =>
+  markdown.replaceAll(`](${env.ARTICLES_URL}/`, "](/articles/");
 
 async function fetchDocument(path: string): Promise<Response> {
   const res = await fetch(articleFile(path), {
@@ -30,6 +33,11 @@ async function fetchDocument(path: string): Promise<Response> {
   }
 
   return res;
+}
+
+export async function GetPicture(slug: string, file: string) {
+  const res = await fetchDocument(`${slug}/${file}`);
+  return res.arrayBuffer();
 }
 
 export async function GetArticles(): Promise<Article[]> {

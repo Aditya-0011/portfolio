@@ -13,18 +13,20 @@ import {
 } from "@formisch/react";
 import { toast } from "sonner";
 import { Mail, Loader2, Send } from "lucide-react";
-import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 
 import { MESSAGE_LIMITS, MessageSchema } from "@/lib/message";
 import { AddMessage } from "@/actions/message";
 import { Github, Linkedin } from "@/lib/brand-icons";
+import Turnstile, {
+  type TurnstileHandle,
+} from "@/components/pages/contact/Turnstile";
 
 const FIELD_NAMES = ["name", "email", "message"] as const;
 
 type FieldName = (typeof FIELD_NAMES)[number];
 
 export default function Form() {
-  const turnstileRef = useRef<TurnstileInstance | undefined>(undefined);
+  const turnstileRef = useRef<TurnstileHandle>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
 
   const messageForm = useForm({ schema: MessageSchema, validate: "input" });
@@ -364,10 +366,7 @@ export default function Form() {
                   <Turnstile
                     ref={turnstileRef}
                     siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-                    options={{ size: "flexible", theme: "dark" }}
-                    onSuccess={setTurnstileToken}
-                    onExpire={() => setTurnstileToken(null)}
-                    onError={() => setTurnstileToken(null)}
+                    onTokenChange={setTurnstileToken}
                   />
                 ) : null}
               </div>

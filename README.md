@@ -68,6 +68,8 @@ Articles live in the Architecture repository, so publishing one needs no change 
 - `<slug>/page.md`: The text. Relative image paths are resolved against its folder
 - `<slug>/diagram.svg`: The picture on its card
 
+The pages load article pictures from `/articles/<slug>/<file>.svg` on this site, so the browser does not need a second connection. That route reads the file from `ARTICLES_URL` and lets the CDN keep it for an hour. Article pictures must be SVG files with lowercase names. The markdown versions of the pages link to the original files.
+
 The `architecture` article must always be in the list. An article whose `section` matches one of its headings is linked at the end of that section and in the table of contents. If no heading matches, the article is only listed on `/blogs`.
 
 A missing or invalid list fails the build, and on a live site the pages already served stay as they are. The sitemap, `llms.txt`, `llms-full.txt`, the MCP server and the chatbot all read the same list, so a new article reaches them without a code change. The list is refreshed hourly and article text daily, in the background on the next visit. A redeploy shows changes at once, though GitHub itself can serve the old file for about five minutes.

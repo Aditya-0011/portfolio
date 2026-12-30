@@ -72,7 +72,7 @@ export default function McpBanner({ url }: { url: string }) {
         <button
           type="button"
           onClick={() => void copy()}
-          aria-label={copied ? "MCP Server URL Copied" : "Copy MCP Server URL"}
+          aria-label={copied ? "MCP Server URL Copied" : "Copy MCP URL"}
           title={copied ? "Copied" : "Copy URL"}
           className="flex shrink-0 items-center gap-1.5 rounded-md p-1.5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
         >

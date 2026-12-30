@@ -3,7 +3,11 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { GetArticle, GetArticles } from "@/data/architecture";
+import {
+  GetArticle,
+  GetArticles,
+  withLocalPictures,
+} from "@/data/architecture";
 import { prepareArticle, splitArticles } from "@/lib/blog";
 import {
   architectureMarkdownComponents,
@@ -67,7 +71,7 @@ function FooterLink({
 
 export default async function BlogArticle(props: Props) {
   const { article, gist, deeper, next } = await findArticle(props);
-  const source = await GetArticle(article.slug);
+  const source = withLocalPictures(await GetArticle(article.slug));
 
   return (
     <ArticlePage

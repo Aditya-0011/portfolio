@@ -177,6 +177,7 @@ export const articleMarkdownComponents: Components = {
   ...architectureMarkdownComponents,
   img: ({ className, alt, src }) => {
     if (typeof src !== "string" || !src) return null;
+    const isLead = src.endsWith("/diagram.svg");
     return (
       <span className="block overflow-x-auto">
         <Image
@@ -186,6 +187,8 @@ export const articleMarkdownComponents: Components = {
           height={450}
           className={`h-auto w-full min-w-150 object-contain ${className ?? ""}`}
           unoptimized={src.endsWith(".gif") || src.endsWith(".svg")}
+          loading={isLead ? "eager" : "lazy"}
+          fetchPriority={isLead ? "high" : "auto"}
         />
       </span>
     );
