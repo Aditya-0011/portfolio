@@ -1,1 +1,15 @@
-* text=auto
+* text=auto eol=lf
+
+bun.lock linguist-generated=true
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.wasm binary

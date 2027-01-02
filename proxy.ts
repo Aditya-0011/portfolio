@@ -130,13 +130,16 @@ export function proxy(req: NextRequest) {
     return response;
   }
 
-  const response = NextResponse.next();
-  appendVaryAccept(response.headers);
-  return response;
+  return NextResponse.next();
 }
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|fonts|favicon.ico|sitemap.xml|robots.txt).*)",
+    "/((?!api/|_next/).*\\.md)",
+    {
+      source:
+        "/((?!api|_next/static|_next/image|fonts|favicon.ico|sitemap.xml|robots.txt).*)",
+      has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
+    },
   ],
 };
